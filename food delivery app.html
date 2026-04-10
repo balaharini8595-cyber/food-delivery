@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Food App</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover;
+  color:white;
+  text-align:center;
+}
+.overlay{
+  background:rgba(0,0,0,0.6);
+  min-height:100vh;
+  padding:50px;
+}
+.card{
+  display:inline-block;
+  background:white;
+  color:black;
+  margin:10px;
+  padding:10px;
+  border-radius:10px;
+  width:180px;
+}
+.card img{
+  width:100%;
+  border-radius:10px;
+}
+button{
+  padding:10px 20px;
+  background:orange;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+#orderBox{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+  <h1>Foodie 🍔</h1>
+  <p>Fast Delivery</p>
+  <button onclick="openOrder('General Order')">Order Now</button>
+
+  <div>
+    <div class="card">
+      <img src="d:\New folder\burger.jpeg">
+      <h3>Burger</h3>
+      <button onclick="openOrder('Burger')">Order</button>
+    </div>
+
+    <div class="card">
+      <img src="d:\New folder\pizza.jpeg">
+      <h3>Pizza</h3>
+      <button onclick="openOrder('Pizza')">Order</button>
+    </div>
+    <div class="card">
+      <img src="d:\New folder\briyani.jpeg">
+      <h3>Briyani</h3>
+      <button onclick="openOrder('Briyani')">Order</button>
+    </div>
+    <div class="card">
+      <img src="d:\New folder\sweet desert.jpeg">
+      <h3>Desert</h3>
+      <button onclick="openOrder('Desert')">Order</button>
+    </div>
+    <div class="card">
+       <img src="d:\New folder\grill.jpeg">
+       <h3>Grill Chicken</h3>
+       <button onclick="openOrder('Grill Chicken')">Order</button>
+    </div>
+    <div class="card">
+       <img src="d:\New folder\sandwish.jpeg">
+       <h3>Sandwish</h3>
+       <button onclick="openOrder('Sandwish')">Order</button>
+    </div>
+    <div class="card">
+      <img src="d:\New folder\chicken 65.jpeg">
+      <h3>Chicken 65</h3>
+       <button onclick="openOrder('Chicken 65')">Order</button>
+    </div>
+  </div>
+</div>
+
+<div id="orderBox">
+  <h3 id="item"></h3>
+  <input type="text" id="name" placeholder="Your Name"><br><br>
+  <input type="text" id="address" placeholder="Address"><br><br>
+  <button onclick="placeOrder()">Place Order</button>
+</div>
+
+<script>
+function openOrder(food){
+  document.getElementById('orderBox').style.display='block';
+  document.getElementById('item').innerText = "Ordering: " + food;
+}
+
+function placeOrder(){
+  let name = document.getElementById('name').value;
+  let address = document.getElementById('address').value;
+
+  if(name=="" || address==""){
+    alert("Fill all details");
+  }else{
+    alert("Order placed successfully! 🎉");
+    document.getElementById('orderBox').style.display='none';
+  }
+}
+</script>
+
+</body>
+</html>
